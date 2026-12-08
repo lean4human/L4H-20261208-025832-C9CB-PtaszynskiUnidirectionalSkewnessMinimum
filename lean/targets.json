@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-025832-C9CB-PtaszynskiUnidirectionalSkewnessMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $N\\ge 2$, let $k_i>0$ ($i=0,\\ldots,N-1$) be the clockwise transition rates of a unidirectional $N$-state cycle. Define\n$$R_j(k)=\\sum_{i=0}^{N-1}k_i^{-j},\\qquad\n\\mathcal S(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}.$$\nProve the conjectured sharp minimum from Eq. (76),\n$$g(N)=\\min_{k_i>0}\\mathcal S(k)=-\\frac{8-8N+N^2}{16(N-1)^2}.$$\nIn particular, show that the lower bound holds for every positive rate vector and that the rate vector $(1/(N-1),1,\\ldots,1)$ attains it. The common rate can be normalized to one because the expression is invariant under positive rescaling of all rates.\nShow also that $g(N)>-1/16$ for each finite $N\\ge2$ and that $\\lim_{N\\to\\infty}g(N)=-1/16$. Consequently the lower endpoint of Eq. (21) is the infimum over all finite unidirectional cycles.",
+          "title": "Ptaszyński’s sharp skewness minimum for unidirectional unicyclic currents (Eq. 76)",
+          "value": "A sharp finite-state bound on the normalized third current cumulant constrains which positive-rate unidirectional cycles can account for observed current fluctuations and yields the optimal state-independent lower endpoint."
+        },
+        "zh": {
+          "statement": "对任意整数 $N\\ge2$，设 $k_i>0$（$i=0,\\ldots,N-1$）为单向 $N$ 状态循环的顺时针跃迁速率。定义\n$$R_j(k)=\\sum_{i=0}^{N-1}k_i^{-j},\\qquad\n\\mathcal S(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}.$$\n证明式 (76) 所猜测的精确最小值\n$$g(N)=\\min_{k_i>0}\\mathcal S(k)=-\\frac{8-8N+N^2}{16(N-1)^2}.$$\n具体而言，证明该下界对所有正速率向量成立，且速率向量 $(1/(N-1),1,\\ldots,1)$ 达到等号。由于该表达式在所有速率同时乘以同一正数时保持不变，公共速率可归一化为一。\n进一步证明对每个有限 $N\\ge2$，有 $g(N)>-1/16$，且 $\\lim_{N\\to\\infty}g(N)=-1/16$。因此式 (21) 的下端点是所有有限单向循环上偏度的下确界。",
+          "title": "Ptaszyński 单向单循环电流偏度的精确最小值（式 76）",
+          "value": "归一化第三阶电流累积量的精确有限状态下界约束哪些正速率单向循环能够解释观测到的电流波动，并给出与状态数无关的最优下端点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "§III E 1, Eq. (76), lower endpoint, Fig. 4, p. 8, and Appendix, pp. 15–16, especially Eqs. (A.7)–(A.15). The lower endpoint of Eq. (21) follows by taking the limit as N tends to infinity.",
+        "path": "README.md",
+        "prior_credit": "Ptaszyński proposed the extremal topology on numerical evidence and analytically computed its candidate minimum within the one-distinguished-rate family. TrureTuring, at e06a13acafb2078b0f9de23b9d7aeb845b287ea0, proves the sharp finite-state minimum over all positive rate vectors in UnicyclicSkewnessMinimum.result. Its attaining_rates proof uses the stated normalized vector. The explicit equality and limiting consequence are checked in the Lean4Human adapter.",
+        "revision": "77d14bc57c94558a661a50b08cf6e2f836c9ccce",
+        "sha256": "2bcc82a853de9294f8db4778a8dae0bfdc59cef5f458134b0b02f162af74d38d"
+      },
+      "state": "preparing",
+      "target_digest": "17fbd64ef0fdd8db021ab1228ad2613fbc85ba80a33c61250081352f870914b5"
+    }
+  }
 }
