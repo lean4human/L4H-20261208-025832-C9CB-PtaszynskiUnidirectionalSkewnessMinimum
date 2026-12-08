@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 2 has two successive forward stages with one marked winding crossing. The natural size guard excludes N = 0 and N = 1.",
+      "clause": "rate-domain",
+      "conclusion": "The lower bound is applied to every member of the positive orthant in each finite dimension.",
+      "definitions": "The index i marks the forward step from stage i to its successor modulo N.",
+      "dependencies": "The rate domain uses Fin N, real numbers and the ordinary strict order.",
+      "hypotheses": "Each clockwise rate is a strictly positive real number. The unidirectional model has zero reverse rates.",
+      "nonvacuity": "The all-ones rate vector is admissible for every N ≥ 2.",
+      "quantifiers": "For every natural N with 2 ≤ N and every rate vector indexed by Fin N.",
+      "scope_and_credit": "The unidirectional restriction is Eq. (75), p. 7, with the finite-N skewness problem in §III E 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest included dimension N = 2 still has a positive R₁ and ordinary real division.",
+      "clause": "normalized-skewness",
+      "conclusion": "Both terms of skewness implement Eq. (3) and the Appendix formulas. Rescaling all rates by c > 0 multiplies R_j by c⁻ʲ, which cancels in each term.",
+      "definitions": "The inverse-rate power sum R_j is the finite sum of reciprocal rates to degree j. Multiplying (A.3) by κ₁ from (A.1) gives 3κ₂²/κ₁⁴ − κ₃/κ₁³.",
+      "dependencies": "The paper supplies the scaled-cumulant formulas. The Lean definition uses finite sums and total real arithmetic.",
+      "hypotheses": "By (A.7)–(A.9), κ₁ = R₁, κ₂ = R₂ and κ₃ = 2R₃ for the unidirectional cycles.",
+      "nonvacuity": "A finite nonempty sum of positive reciprocals is positive for every admissible rate vector.",
+      "quantifiers": "The definition represents the winding-current skewness for each admissible N and k.",
+      "scope_and_credit": "The normalization is the third scaled cumulant divided by the first. The target operates on the resulting algebraic expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the expression gives 1/4, and the proposed rates both equal one.",
+      "clause": "sharp-lower-bound",
+      "conclusion": "The inequality together with the explicit equality clause establishes the minimum with the sign and value of Eq. (76).",
+      "definitions": "The numerator is −(8 − 8N + N²) and the denominator is 16(N − 1)², with N cast to the reals.",
+      "dependencies": "The fixed TrureTuring result proves IsLeast for exactly this value set. Its definitions of the skewness and bound unfold to those of the frozen target.",
+      "hypotheses": "N ≥ 2 gives a nonzero denominator and every component of k is positive.",
+      "nonvacuity": "The explicitly attaining vector belongs to the same domain as the universal inequality.",
+      "quantifiers": "For every N ≥ 2 the inequality holds for every positive k indexed by Fin N.",
+      "scope_and_credit": "Ptaszyński proposed the value from a numerically inferred topology. TrureTuring Blueprint Theorem 1.7 supplies the full finite-N lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the exceptional coordinate is also one. Repeated rates are allowed.",
+      "clause": "explicit-attainment",
+      "conclusion": "The Lean equality uses the actual values of the specified rates. With m = N − 1 the inverse power sums are m^j + m.",
+      "definitions": "The zero index has rate (N − 1)⁻¹ and every other index has rate one.",
+      "dependencies": "The Appendix's one-distinguished-rate calculation determines a = 1/(N − 1). The Lean adapter verifies equality by summing over Fin N.",
+      "hypotheses": "All N coordinates are positive since N − 1 is positive.",
+      "nonvacuity": "The positivity conjunct supplies membership for the equality witness.",
+      "quantifiers": "For every N ≥ 2 the designated vector is admissible and realizes g(N).",
+      "scope_and_credit": "The common-rate normalization is permitted by homogeneity. The target asks for the displayed witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2, g(N) = 1/4, with the same strict inequality as in all larger sizes.",
+      "clause": "strict-finite-endpoint",
+      "conclusion": "The lower endpoint −1/16 is strictly below each finite-state minimum and hence below every admissible skewness.",
+      "definitions": "The difference g(N) + 1/16 simplifies to (6N − 7)/(16(N − 1)²).",
+      "dependencies": "This is a real algebra consequence of the candidate in Eq. (76).",
+      "hypotheses": "N ≥ 2 makes this numerator and denominator positive.",
+      "nonvacuity": "For each finite size the exhibited positive rate vector realizes g(N).",
+      "quantifiers": "The strict inequality holds for every natural N ≥ 2.",
+      "scope_and_credit": "This clause gives the strict finite-size consequence for the lower endpoint of Eq. (21) in unidirectional cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values of the total Lean expression at N = 0 and N = 1 do not affect the limit.",
+      "clause": "limiting-endpoint",
+      "conclusion": "The limit and strict lower bound, with positive vectors realizing the minima, give infimum −1/16 over finite unidirectional cycles.",
+      "definitions": "Filter.atTop and the neighborhood filter in ℝ express the stated limit.",
+      "dependencies": "The adapter rewrites g(N) as (−1 + 6/(N−1) − 1/(N−1)²)/16 eventually and applies convergence of the reciprocal to zero.",
+      "hypotheses": "For all sufficiently large N the finite-size bound is defined by the same ordinary real quotient.",
+      "nonvacuity": "Every sufficiently large natural size has an explicit positive attaining vector, so its minimum is an actual skewness value.",
+      "quantifiers": "The sequence of minima is taken along natural sizes tending to infinity.",
+      "scope_and_credit": "The text immediately after Eq. (76) derives the unidirectional lower endpoint of Eq. (21) from the large-N limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8c22c484a0473b141e5f86f2a1e751093ff6097f3ac62e1746865602b2ab6c3",
+  "repository": "lean4human/L4H-20261208-025832-C9CB-PtaszynskiUnidirectionalSkewnessMinimum",
+  "reviewer_operation": "site-review-G0iYuyjJoTF2EmL7YLb_sRV94InGCAb-xj940HPDZ1Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first line of Eq. (76) and Fig. 4 give the finite-size minimum; §III E 1 and the Appendix identify the proposed attaining rate ratio and the numerical basis for global optimality. Equation (75) fixes the clockwise cycle and Eqs. (3), (A.1), (A.3), (A.7)–(A.9) give precisely the inverse-rate expression. The manuscript states the universal positive-rate inequality, explicit attainment, strict finite-size consequence and large-size limit. The frozen Lean target encodes all these clauses, and its strict inequality, attainment and limit imply the stated infimum for the union over finite sizes. The review concerns Eq. (76)'s skewness minimum. The skewness maximum, kurtosis and mixed extrema, and bidirectional extension are separate source claims.",
+  "source_digest": "2bcc82a853de9294f8db4778a8dae0bfdc59cef5f458134b0b02f162af74d38d",
+  "target_id": "proposition"
+}
