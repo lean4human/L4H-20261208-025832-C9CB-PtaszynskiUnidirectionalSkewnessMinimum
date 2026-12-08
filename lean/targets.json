@@ -24,6 +24,30 @@
           "value": "归一化第三阶电流累积量的精确有限状态下界约束哪些正速率单向循环能够解释观测到的电流波动，并给出与状态数无关的最优下端点。"
         }
       },
+      "review": {
+        "boundary_cases": "N = 2 is included and gives the two unit rates and skewness 1/4. The limit uses sizes tending to infinity, where denominator N − 1 is positive.",
+        "correspondence": {
+          "conclusion": "For each N the exact number in Eq. (76) is a universal lower bound achieved by the displayed positive vector. Each finite minimum is strictly above −1/16 and these minima converge to −1/16.",
+          "correspondence": "The frozen English and Chinese readings have the same domain, inverse-rate definitions, finite minimum, witness and limit. Their content agrees with the production target digest.",
+          "definitions": "Equation (3) is the ratio of the third to the first scaled cumulant. Substitution of (A.7)–(A.9) into the ratio given by (A.1) and (A.3) yields the exact inverse-rate expression of the frozen target.",
+          "hypotheses": "The model is a clockwise-only cycle as in Eq. (75), of arbitrary natural size N ≥ 2 and with every forward rate positive.",
+          "reviewer": "site-review-G0iYuyjJoTF2EmL7YLb_sRV94InGCAb-xj940HPDZ1Q",
+          "scope": "The lower branch of Eq. (76) and its limiting consequence for unidirectional winding-current skewness. The paper derives the one-distinguished-rate computation, while the global inference is conjectural in v4.",
+          "source_statement": "Krzysztof Ptaszyński, arXiv:2204.08421v4, §III E 1, Eq. (76), first line and Fig. 4, p. 8, and Appendix, pp. 15–16. The sentence after Eq. (76) takes the limit to the lower endpoint of Eq. (21)."
+        },
+        "dependencies": "The frozen Target imports Mathlib for finite sums and limits. The candidate proof uses upstream UnicyclicSkewnessMinimum.result at e06a13acafb2078b0f9de23b9d7aeb845b287ea0 for the universal inequality and proves the witness and limit with Lean.",
+        "domains": "Arbitrary N ≥ 2 and all Fin N → ℝ with strictly positive coordinates. The current interpretation uses Eq. (75) and the Appendix renewal identities.",
+        "evidence": {
+          "audit_sha256": "d117baa2faa1d9fb8a8adc7971e9f39ef41a02165a3c68c6aaaa1a36f9b06aaa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8c22c484a0473b141e5f86f2a1e751093ff6097f3ac62e1746865602b2ab6c3"
+        },
+        "nonvacuity": "The all-ones vector is admissible in every allowed size. The explicit witness has N − 1 unit rates and one positive inverse of N − 1. R₁ is positive throughout the domain.",
+        "preparer": "site-publication-77d14bc57c94558a661a50b08cf6e2f836c9ccce",
+        "reviewer": "site-review-G0iYuyjJoTF2EmL7YLb_sRV94InGCAb-xj940HPDZ1Q",
+        "source_sha256": "2bcc82a853de9294f8db4778a8dae0bfdc59cef5f458134b0b02f162af74d38d",
+        "target_digest": "17fbd64ef0fdd8db021ab1228ad2613fbc85ba80a33c61250081352f870914b5"
+      },
       "source": {
         "authors": [
           "Krzysztof Ptaszyński"
@@ -34,7 +58,7 @@
         "revision": "77d14bc57c94558a661a50b08cf6e2f836c9ccce",
         "sha256": "2bcc82a853de9294f8db4778a8dae0bfdc59cef5f458134b0b02f162af74d38d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17fbd64ef0fdd8db021ab1228ad2613fbc85ba80a33c61250081352f870914b5"
     }
   }
